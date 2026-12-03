@@ -1,11 +1,11 @@
 {
-  "name": "lol-champion-stats-dashboard",
+  "name": "champion-data-dashboard",
   "version": "1.0.0",
   "description": "A full-stack desktop application for browsing League of Legends champion stats, abilities, and lore",
   "author": "Evan Hayes",
   "repository": {
     "type": "git",
-    "url": "https://github.com/evanhayes44/LoL-Champion-Stats-Dashboard.git"
+    "url": "https://github.com/evanhayes44/Champion-Data-Dashboard.git"
   },
   "private": true,
   "type": "module",
@@ -48,8 +48,8 @@
     "node": "^20.19.0 || >=22.12.0"
   },
   "build": {
-    "appId": "com.evanhayes.lol-champion-stats",
-    "productName": "LoL Champion Stats Dashboard",
+    "appId": "com.evanhayes.champion-data-dashboard",
+    "productName": "Champion Data Dashboard",
     "directories": {
       "output": "release"
     },
