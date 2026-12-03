@@ -1,4 +1,4 @@
-# LoL Champion Stats Dashboard
+# Champion Data Dashboard
 
 Desktop app for browsing League of Legends champions, stats, abilities, lore, and skins.
 
