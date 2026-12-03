@@ -28,7 +28,7 @@ onUnmounted(() => {
 <template>
   <div class="title-bar">
     <div class="title-bar-drag">
-      <span class="title-bar-text">LoL Champion Dashboard</span>
+      <span class="title-bar-text">Champion Data Dashboard</span>
     </div>
     <div class="title-bar-controls">
       <button class="tb-btn tb-minimize" @click="minimize" title="Minimize">
