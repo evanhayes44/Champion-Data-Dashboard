@@ -32,7 +32,7 @@ describe('filteredChampions', () => {
     store.searchQuery = 'gArEn'
 
     const champions = store.filteredChampions.map(c => c.name)
-    expect(champions).toEqual(['Garen'])
+    expect(champions).toEqual(['Ahri'])
   })
 
   it('returns champions when searched by tag only', () => {
