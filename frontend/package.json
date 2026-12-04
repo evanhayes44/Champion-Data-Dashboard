@@ -16,10 +16,13 @@
     "electron:build": "vite build && electron-builder",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "run-s lint:*",
+    "lint": "run-s lint:oxlint lint:eslint",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
-    "format": "prettier --write --experimental-cli src/"
+    "lint:check": "oxlint . && eslint .",
+    "format": "prettier --write --experimental-cli src/",
+    "test": "vitest",
+    "test:ci": "vitest run"
   },
   "dependencies": {
     "pinia": "^3.0.4",
@@ -42,6 +45,7 @@
     "prettier": "3.8.3",
     "vite": "^8.0.8",
     "vite-plugin-vue-devtools": "^8.1.1",
+    "vitest": "^5.1.2",
     "wait-on": "^9.0.10"
   },
   "engines": {
