@@ -1,5 +1,7 @@
 # Champion Data Dashboard
 
+[![CI](https://github.com/evanhayes44/Champion-Data-Dashboard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/evanhayes44/Champion-Data-Dashboard/actions/workflows/ci.yml) 
+
 Desktop app for browsing League of Legends champions, stats, abilities, lore, and skins.
 
 All app code lives in `frontend/` (Electron + Vue desktop client). The app talks directly to Riot's public Data Dragon CDN and has no backend dependency.
