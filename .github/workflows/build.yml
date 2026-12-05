@@ -27,8 +27,6 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
 
       - uses: actions/setup-node@v7
         with:
@@ -55,15 +53,36 @@ jobs:
             frontend/release/*.blockmap
             frontend/release/latest*.yml
 
+  sbom:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: frontend
+          format: spdx-json
+          output-file: champion-data-dashboard.spdx.json
+          upload-artifact: false
+
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: sbom
+          path: champion-data-dashboard.spdx.json
+
   release:
-    needs: build
+    needs: [build, sbom]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     permissions:
       contents: write
 
     steps:
-      - name: Download artifact
+      - name: Download artifacts
         uses: actions/download-artifact@v8
         with:
           path: artifacts
@@ -79,3 +98,4 @@ jobs:
             artifacts/*.AppImage
             artifacts/*.blockmap
             artifacts/latest*.yml
+            artifacts/*.spdx.json
