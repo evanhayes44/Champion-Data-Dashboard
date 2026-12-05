@@ -1,6 +1,6 @@
 # Champion Data Dashboard
 
-[![CI](https://github.com/evanhayes44/Champion-Data-Dashboard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/evanhayes44/Champion-Data-Dashboard/actions/workflows/ci.yml) 
+[![CI](https://github.com/evanhayes44/Champion-Data-Dashboard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/evanhayes44/Champion-Data-Dashboard/actions/workflows/ci.yml)
 
 Desktop app for browsing League of Legends champions, stats, abilities, lore, and skins.
 
