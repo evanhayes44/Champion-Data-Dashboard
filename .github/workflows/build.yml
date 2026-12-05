@@ -49,6 +49,7 @@ jobs:
           path: |
             frontend/release/*.exe
             frontend/release/*.dmg
+            frontend/release/*.zip
             frontend/release/*.AppImage
             frontend/release/*.blockmap
             frontend/release/latest*.yml
@@ -73,6 +74,7 @@ jobs:
           files: |
             artifacts/*.exe
             artifacts/*.dmg
+            artifacts/*.zip
             artifacts/*.AppImage
             artifacts/*.blockmap
             artifacts/latest*.yml

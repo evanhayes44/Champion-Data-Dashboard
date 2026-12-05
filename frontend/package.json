@@ -1,6 +1,6 @@
 {
   "name": "champion-data-dashboard",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "A full-stack desktop application for browsing League of Legends champion stats, abilities, and lore",
   "author": "Evan Hayes",
   "repository": {
@@ -54,6 +54,7 @@
   "build": {
     "appId": "com.evanhayes.champion-data-dashboard",
     "productName": "Champion Data Dashboard",
+    "artifactName": "${name}-${version}-${os}-${arch}.${ext}",
     "directories": {
       "output": "release"
     },
@@ -66,7 +67,10 @@
       "target": "nsis"
     },
     "mac": {
-      "target": ["dmg", "zip"]
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] },
+        { "target": "zip", "arch": ["arm64", "x64"] }
+      ]
     },
     "linux": {
       "target": "AppImage"
