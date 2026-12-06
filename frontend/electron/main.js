@@ -80,7 +80,7 @@ app.whenReady().then(() => {
   createWindow()
 
   autoUpdater.logger = log
-  autoUpdater.checkForUpdatesAndNotify().catch((error) => console.error(error))
+  autoUpdater.checkForUpdatesAndNotify().catch((error) => log.error(error))
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
