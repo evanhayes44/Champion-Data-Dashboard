@@ -79,8 +79,11 @@ function createWindow() {
 app.whenReady().then(() => {
   createWindow()
 
-  autoUpdater.logger = log
-  autoUpdater.checkForUpdatesAndNotify().catch((error) => log.error(error))
+  // macOS refuses unsigned updates; remove this platform check if the app gets signed
+  if (process.platform !== 'darwin') {
+    autoUpdater.logger = log
+    autoUpdater.checkForUpdatesAndNotify().catch((error) => log.error(error))
+  }
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
