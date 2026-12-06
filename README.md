@@ -38,6 +38,46 @@ All app code lives in `frontend/` (Electron + Vue desktop client). The app talks
 - App launches maximized by default
 - Custom dark scrollbar styling
 
+## Installation
+
+Download the installer for your platform from the [latest release](https://github.com/evanhayes44/Champion-Data-Dashboard/releases/latest).
+
+The installers are not code-signed, so Windows and macOS warn you the first time you open the app. This is expected.
+
+### Windows
+
+1. Download `champion-data-dashboard-<version>-win-x64.exe` and run it.
+2. If SmartScreen shows "Windows protected your PC", click **More info**, then **Run anyway**.
+
+Updates download in the background and install when you close the app.
+
+### macOS
+
+1. Download the `.dmg` for your Mac: `mac-arm64` for Apple Silicon (M1 and later), `mac-x64` for Intel.
+2. Open the `.dmg` and drag the app into **Applications**.
+3. Open the app. When macOS blocks it, go to **System Settings → Privacy & Security** and click **Open Anyway**. On macOS 15 and later, right-click → Open no longer skips this step.
+4. If macOS says the app "is damaged and can't be opened", the download is fine: macOS has quarantined the unsigned app. Remove the quarantine flag in Terminal:
+
+   ```bash
+   xattr -cr "/Applications/Champion Data Dashboard.app"
+   ```
+
+The app does not update itself on macOS, because macOS only installs updates for signed apps. Download new versions from the releases page.
+
+### Linux
+
+1. Download `champion-data-dashboard-<version>-linux-x86_64.AppImage`.
+2. Make it executable and run it:
+
+   ```bash
+   chmod +x champion-data-dashboard-*-linux-x86_64.AppImage
+   ./champion-data-dashboard-*-linux-x86_64.AppImage
+   ```
+
+3. On Ubuntu 22.04 and later, AppImages need `libfuse2`. Install it with `sudo apt install libfuse2` (on Ubuntu 24.04 and later the package is `libfuse2t64`).
+
+Updates download in the background and install when you close the app.
+
 ## Project Structure
 
 ```text
@@ -106,9 +146,32 @@ Artifacts are generated in:
 
 ## GitHub Release Process (Automated)
 
-Releases are built by `.github/workflows/build.yml`. It runs on:
+Releases are fully automated: [release-please](https://github.com/googleapis/release-please) decides the version and creates the tag, and `build.yml` builds and uploads the installers.
 
-- a `v*` tag push, which builds and publishes a release
+### How a release happens
+
+1. **Merge PRs with Conventional Commit titles.** PRs are squash merged, so the PR title becomes the commit message on `main`, and its prefix decides the next version:
+
+   | PR title prefix | Effect |
+   |---|---|
+   | `fix:` (also `perf:`, `revert:`) | Patch release, e.g. 1.8.1 → 1.8.2 |
+   | `feat:` | Minor release, e.g. 1.8.1 → 1.9.0 |
+   | `feat!:` or a `BREAKING CHANGE:` footer | Major release, e.g. 1.8.1 → 2.0.0 |
+   | `chore:`, `ci:`, `docs:`, `test:`, `refactor:`, `build:`, `style:` | No release, not in the changelog |
+
+2. **release-please opens a Release PR.** `.github/workflows/release-please.yml` runs on every push to `main`. When there are releasable commits, it opens or updates one PR titled `chore(main): release X.Y.Z` that bumps `frontend/package.json` and `frontend/package-lock.json` and updates `frontend/CHANGELOG.md`. Several `fix:`/`feat:` PRs can collect in the same Release PR.
+3. **Merge the Release PR when you want to ship.** release-please then creates the `vX.Y.Z` tag and a GitHub Release with the changelog as its notes.
+4. **The tag triggers `build.yml`**, which builds the installers and attaches them to that release (see below). Installed Windows and Linux apps pick up the update on their next launch.
+
+Don't bump the version or push `v*` tags by hand: release-please tracks the current version in `.release-please-manifest.json`, and a manual tag gets out of step with it.
+
+release-please acts through a GitHub App (`cdd-release-bot`, credentials in the `RELEASE_APP_CLIENT_ID` variable and `RELEASE_APP_PRIVATE_KEY` secret) rather than the default `GITHUB_TOKEN`, because PRs and tags created with `GITHUB_TOKEN` don't trigger other workflows: the Release PR would get no CI checks, and the tag wouldn't start `build.yml`.
+
+### Build workflow
+
+`.github/workflows/build.yml` runs on:
+
+- a `v*` tag push (created by release-please), which builds and publishes a release
 - pull requests that change `build.yml`, `frontend/package.json` or `frontend/package-lock.json`, which build only
 - a manual run from the Actions tab, which builds only
 
@@ -116,7 +179,7 @@ Each run has three jobs:
 
 1. **build**: builds the app on Windows, macOS and Linux in parallel and uploads each as a workflow artifact. macOS builds are unsigned and cover both Apple Silicon (arm64) and Intel (x64).
 2. **sbom**: generates an SPDX SBOM from `frontend/package-lock.json` (see [Security Notes](#security-notes)).
-3. **release**: runs only for tags, after both other jobs succeed. It downloads all artifacts and publishes one GitHub Release with every file.
+3. **release**: runs only for tags, after both other jobs succeed. It downloads all artifacts and uploads every file to the GitHub Release that release-please created for the tag, keeping its changelog notes.
 
 Release assets are named `champion-data-dashboard-<version>-<os>-<arch>.<ext>`:
 
@@ -128,27 +191,7 @@ Release assets are named `champion-data-dashboard-<version>-<os>-<arch>.<ext>`:
 
 Each release also includes `.blockmap` files, `latest.yml`, `latest-mac.yml` and `latest-linux.yml` (used by auto-update), and the `.spdx.json` SBOM.
 
-### Release steps
-
-`main` is protected, so the version bump goes through a pull request.
-
-1. In a branch, set `"version"` in `frontend/package.json` to the new version (for example `1.7.2`), open a PR and merge it once checks pass.
-2. Update your local `main` and confirm the version before tagging:
-
-   ```powershell
-   git switch main
-   git pull
-   Select-String '"version"' frontend/package.json
-   ```
-
-3. Tag that commit with the same version and push the tag:
-
-   ```powershell
-   git tag v1.7.2
-   git push origin v1.7.2
-   ```
-
-The tag must match `package.json`: electron-builder takes the version from `package.json`, not from the tag.
+electron-builder names the files from the version in `package.json`, which is why the version must only be changed through the Release PR.
 
 ## Troubleshooting
 
@@ -162,11 +205,17 @@ The tag must match `package.json`: electron-builder takes the version from `pack
 - Ensure app is running through Electron (`npm run electron:dev`), not plain Vite in browser
 - Confirm `preload.cjs` exposes `window.electronAPI`
 
-### GitHub Action builds but no Release appears
+### No Release PR or no release appears
 
-- Confirm workflow file is on default branch before pushing tag
-- Confirm tag matches trigger pattern `v*`
-- If reusing a tag, delete and recreate the tag before pushing again
+- No Release PR after merging: check the PR title had a releasable prefix (`fix:`, `feat:`), and check the **Release Please** run in the Actions tab
+- Release PR has no CI checks, or the tag didn't start **Build & Release**: the GitHub App token isn't being used; check the `RELEASE_APP_CLIENT_ID` variable, the `RELEASE_APP_PRIVATE_KEY` secret, and that the App is still installed on the repo
+- Release exists but has no installers: check the **Build & Release** run for that tag
+
+### Auto-update not working
+
+- Updates only run in the installed app on Windows and Linux, not in `npm run electron:dev` or on macOS
+- The updater logs to `main.log` in the app's data folder (on Windows: `%APPDATA%\champion-data-dashboard\logs\main.log`)
+- An update check in the first few minutes after a release can fail with a 404 until **Build & Release** has uploaded the files; it retries on the next launch
 
 ### electron-builder icon errors
 
