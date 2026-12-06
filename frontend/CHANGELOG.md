@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.2](https://github.com/evanhayes44/Champion-Data-Dashboard/compare/v1.8.1...v1.8.2) (2026-12-06)
+
+
+### Bug Fixes
+
+* skip auto-update on macOS until builds are signed ([#53](https://github.com/evanhayes44/Champion-Data-Dashboard/issues/53)) ([0e022e6](https://github.com/evanhayes44/Champion-Data-Dashboard/commit/0e022e6bc86d082343b65e3dbcbc9aef963b7c5f))
+
 ## [1.8.1](https://github.com/evanhayes44/Champion-Data-Dashboard/compare/v1.8.0...v1.8.1) (2026-12-06)
 
 
