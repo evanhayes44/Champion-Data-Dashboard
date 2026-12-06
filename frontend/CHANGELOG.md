@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.1](https://github.com/evanhayes44/Champion-Data-Dashboard/compare/v1.8.0...v1.8.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* log update check errors to the log file ([#51](https://github.com/evanhayes44/Champion-Data-Dashboard/issues/51)) ([92edcd8](https://github.com/evanhayes44/Champion-Data-Dashboard/commit/92edcd8b8665684fa33886b7fbde86bc950ee702))
+
 ## [1.8.0](https://github.com/evanhayes44/Champion-Data-Dashboard/compare/v1.7.4...v1.8.0) (2026-12-06)
 
 
