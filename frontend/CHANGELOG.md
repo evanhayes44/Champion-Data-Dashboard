@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/evanhayes44/Champion-Data-Dashboard/compare/v1.7.4...v1.8.0) (2026-12-06)
+
+
+### Features
+
+* check for updates on launch ([#49](https://github.com/evanhayes44/Champion-Data-Dashboard/issues/49)) ([1c88801](https://github.com/evanhayes44/Champion-Data-Dashboard/commit/1c88801931b57fa3d475893e157e1b9056304b33))
+
 ## [1.7.4](https://github.com/evanhayes44/Champion-Data-Dashboard/compare/v1.7.3...v1.7.4) (2026-12-06)
 
 

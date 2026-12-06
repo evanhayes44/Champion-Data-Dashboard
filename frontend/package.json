@@ -1,6 +1,6 @@
 {
   "name": "champion-data-dashboard",
-  "version": "1.7.4",
+  "version": "1.8.0",
   "description": "A full-stack desktop application for browsing League of Legends champion stats, abilities, and lore",
   "author": "Evan Hayes",
   "repository": {
