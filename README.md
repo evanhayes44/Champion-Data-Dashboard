@@ -19,7 +19,7 @@ All app code lives in `frontend/` (Electron + Vue desktop client). The app talks
 
 | Layer | Tech |
 |---|---|
-| Desktop | Electron 42 |
+| Desktop | Electron 45 |
 | Frontend | Vue 3, Pinia, Vue Router, Vite |
 | Styling | CSS variables + custom scrollbar + custom title bar |
 | Build/Release | electron-builder + GitHub Actions + GitHub Releases |
@@ -41,6 +41,8 @@ All app code lives in `frontend/` (Electron + Vue desktop client). The app talks
 ## Installation
 
 Download the installer for your platform from the [latest release](https://github.com/evanhayes44/Champion-Data-Dashboard/releases/latest).
+
+Supported systems: Windows 10 or later (64-bit), macOS 13 Ventura or later (Apple Silicon or Intel), and 64-bit Linux (x86_64).
 
 The installers are not code-signed, so Windows and macOS warn you the first time you open the app. This is expected.
 
