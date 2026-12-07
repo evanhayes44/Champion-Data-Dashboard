@@ -42,7 +42,7 @@
     "eslint-plugin-oxlint": "~1.96.0",
     "eslint-plugin-vue": "~10.13.0",
     "globals": "^17.15.0",
-    "npm-run-all2": "^8.0.4",
+    "npm-run-all2": "^9.1.0",
     "oxlint": "~1.96.0",
     "prettier": "3.10.1",
     "vite": "^8.4.1",
