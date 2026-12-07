@@ -17,11 +17,11 @@ All app code lives in `frontend/` (Electron + Vue desktop client). The app talks
 
 ## Tech Stack
 
-| Layer | Tech |
-|---|---|
-| Desktop | Electron 45 |
-| Frontend | Vue 3, Pinia, Vue Router, Vite |
-| Styling | CSS variables + custom scrollbar + custom title bar |
+| Layer         | Tech                                                |
+| ------------- | --------------------------------------------------- |
+| Desktop       | Electron 45                                         |
+| Frontend      | Vue 3, Pinia, Vue Router, Vite                      |
+| Styling       | CSS variables + custom scrollbar + custom title bar |
 | Build/Release | electron-builder + GitHub Actions + GitHub Releases |
 
 ## Features
@@ -106,7 +106,7 @@ frontend/
 
 ## Prerequisites
 
-- Node `^20.19.0 || >=22.12.0`
+- Node `^22.22.2 || ^24.15.0 || >=26.0.0`
 - npm
 
 ## Run the Desktop App (recommended)
@@ -121,16 +121,16 @@ This is enough to run and use the app.
 
 ## Frontend Scripts
 
-| Command | Purpose |
-|---|---|
-| `npm run electron:dev` | Start Vite + Electron in development |
-| `npm run build` | Build Vue app into `dist/` |
+| Command                  | Purpose                                                 |
+| ------------------------ | ------------------------------------------------------- |
+| `npm run electron:dev`   | Start Vite + Electron in development                    |
+| `npm run build`          | Build Vue app into `dist/`                              |
 | `npm run electron:build` | Build desktop installer/artifacts with electron-builder |
-| `npm run lint` | Run oxlint + eslint and fix what they can |
-| `npm run lint:check` | Run oxlint + eslint without fixing (used by CI) |
-| `npm test` | Run Vitest in watch mode |
-| `npm run test:ci` | Run Vitest once (used by CI) |
-| `npm run format` | Format frontend source files |
+| `npm run lint`           | Run oxlint + eslint and fix what they can               |
+| `npm run lint:check`     | Run oxlint + eslint without fixing (used by CI)         |
+| `npm test`               | Run Vitest in watch mode                                |
+| `npm run test:ci`        | Run Vitest once (used by CI)                            |
+| `npm run format`         | Format frontend source files                            |
 
 ## Packaging and Local Builds
 
@@ -154,12 +154,12 @@ Releases are fully automated: [release-please](https://github.com/googleapis/rel
 
 1. **Merge PRs with Conventional Commit titles.** PRs are squash merged, so the PR title becomes the commit message on `main`, and its prefix decides the next version:
 
-   | PR title prefix | Effect |
-   |---|---|
-   | `fix:` (also `perf:`, `revert:`) | Patch release, e.g. 1.8.1 → 1.8.2 |
-   | `feat:` | Minor release, e.g. 1.8.1 → 1.9.0 |
-   | `feat!:` or a `BREAKING CHANGE:` footer | Major release, e.g. 1.8.1 → 2.0.0 |
-   | `chore:`, `ci:`, `docs:`, `test:`, `refactor:`, `build:`, `style:` | No release, not in the changelog |
+   | PR title prefix                                                    | Effect                            |
+   | ------------------------------------------------------------------ | --------------------------------- |
+   | `fix:` (also `perf:`, `revert:`)                                   | Patch release, e.g. 1.8.1 → 1.8.2 |
+   | `feat:`                                                            | Minor release, e.g. 1.8.1 → 1.9.0 |
+   | `feat!:` or a `BREAKING CHANGE:` footer                            | Major release, e.g. 1.8.1 → 2.0.0 |
+   | `chore:`, `ci:`, `docs:`, `test:`, `refactor:`, `build:`, `style:` | No release, not in the changelog  |
 
 2. **release-please opens a Release PR.** `.github/workflows/release-please.yml` runs on every push to `main`. When there are releasable commits, it opens or updates one PR titled `chore(main): release X.Y.Z` that bumps `frontend/package.json` and `frontend/package-lock.json` and updates `frontend/CHANGELOG.md`. Several `fix:`/`feat:` PRs can collect in the same Release PR.
 3. **Merge the Release PR when you want to ship.** release-please then creates the `vX.Y.Z` tag and a GitHub Release with the changelog as its notes.
@@ -185,11 +185,11 @@ Each run has three jobs:
 
 Release assets are named `champion-data-dashboard-<version>-<os>-<arch>.<ext>`:
 
-| Platform | Files |
-|---|---|
-| Windows | `.exe` installer |
-| macOS | `.dmg` and `.zip` for arm64 and x64 |
-| Linux | `.AppImage` |
+| Platform | Files                               |
+| -------- | ----------------------------------- |
+| Windows  | `.exe` installer                    |
+| macOS    | `.dmg` and `.zip` for arm64 and x64 |
+| Linux    | `.AppImage`                         |
 
 Each release also includes `.blockmap` files, `latest.yml`, `latest-mac.yml` and `latest-linux.yml` (used by auto-update), and the `.spdx.json` SBOM.
 
