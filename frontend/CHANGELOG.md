@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.3](https://github.com/evanhayes44/Champion-Data-Dashboard/compare/v1.8.2...v1.8.3) (2026-12-07)
+
+
+### Bug Fixes
+
+* update Electron to 45 for security support ([#44](https://github.com/evanhayes44/Champion-Data-Dashboard/issues/44)) ([f9554e9](https://github.com/evanhayes44/Champion-Data-Dashboard/commit/f9554e965887c3833608c41e806d7b8a2cd6824c))
+
 ## [1.8.2](https://github.com/evanhayes44/Champion-Data-Dashboard/compare/v1.8.1...v1.8.2) (2026-12-06)
 
 
