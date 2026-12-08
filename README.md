@@ -4,7 +4,7 @@
 
 Desktop app for browsing League of Legends champions, stats, abilities, lore, and skins.
 
-All app code lives in `frontend/` (Electron + Vue desktop client). The app talks directly to Riot's public Data Dragon CDN and has no backend dependency.
+The desktop app (Electron + Vue) lives in `apps/desktop/`. It talks directly to Riot's public Data Dragon CDN and has no backend dependency.
 
 ## Current Architecture
 
@@ -83,25 +83,32 @@ Updates download in the background and install when you close the app.
 ## Project Structure
 
 ```text
-frontend/
-  electron/
-    main.js              # BrowserWindow config, IPC handlers, cache file I/O
-    preload.cjs          # Secure context bridge (electronAPI)
-  src/
-    api.js               # Data Dragon base URL
-    stores/champions.js  # Pinia store: fetch, filter, cache logic
-    views/
-      HomeView.vue
-      ChampionDetailView.vue
-    components/
-      TitleBar.vue
-      ChampionCard.vue
-    router/index.js
-    assets/base.css
-    assets/main.css
-  build/icon.png         # App icon for all platforms (1024x1024)
-  vite.config.js
-  package.json
+apps/
+  desktop/                 # Electron + Vue desktop app
+    electron/
+      main.js              # BrowserWindow config, IPC handlers, cache file I/O, auto-update
+      preload.cjs          # Secure context bridge (electronAPI)
+    src/
+      api.js               # Data Dragon base URL
+      stores/champions.js  # Pinia store: fetch, filter, cache logic
+      views/
+        HomeView.vue
+        ChampionDetailView.vue
+      components/
+        TitleBar.vue
+        ChampionCard.vue
+      router/index.js
+      assets/base.css
+      assets/main.css
+    build/icon.png         # App icon for all platforms (1024x1024)
+    CHANGELOG.md           # Maintained by release-please
+    vite.config.js
+    package.json
+.github/
+  workflows/               # ci.yml, build.yml, release-please.yml
+  dependabot.yml
+release-please-config.json
+.release-please-manifest.json
 ```
 
 ## Prerequisites
@@ -112,14 +119,14 @@ frontend/
 ## Run the Desktop App (recommended)
 
 ```powershell
-cd frontend
+cd apps/desktop
 npm install
 npm run electron:dev
 ```
 
 This is enough to run and use the app.
 
-## Frontend Scripts
+## Desktop App Scripts
 
 | Command                  | Purpose                                                 |
 | ------------------------ | ------------------------------------------------------- |
@@ -130,21 +137,21 @@ This is enough to run and use the app.
 | `npm run lint:check`     | Run oxlint + eslint without fixing (used by CI)         |
 | `npm test`               | Run Vitest in watch mode                                |
 | `npm run test:ci`        | Run Vitest once (used by CI)                            |
-| `npm run format`         | Format frontend source files                            |
+| `npm run format`         | Format desktop app source files                         |
 
 ## Packaging and Local Builds
 
 Build a distributable package locally. electron-builder builds for the OS you run it on, so a Windows machine produces the Windows installer only; macOS and Linux builds come from the GitHub workflow.
 
 ```powershell
-cd frontend
+cd apps/desktop
 npm install
 npm run electron:build
 ```
 
 Artifacts are generated in:
 
-- `frontend/release/`
+- `apps/desktop/release/`
 
 ## GitHub Release Process (Automated)
 
@@ -161,7 +168,7 @@ Releases are fully automated: [release-please](https://github.com/googleapis/rel
    | `feat!:` or a `BREAKING CHANGE:` footer                            | Major release, e.g. 1.8.1 → 2.0.0 |
    | `chore:`, `ci:`, `docs:`, `test:`, `refactor:`, `build:`, `style:` | No release, not in the changelog  |
 
-2. **release-please opens a Release PR.** `.github/workflows/release-please.yml` runs on every push to `main`. When there are releasable commits, it opens or updates one PR titled `chore(main): release X.Y.Z` that bumps `frontend/package.json` and `frontend/package-lock.json` and updates `frontend/CHANGELOG.md`. Several `fix:`/`feat:` PRs can collect in the same Release PR.
+2. **release-please opens a Release PR.** `.github/workflows/release-please.yml` runs on every push to `main`. When there are releasable commits, it opens or updates one PR titled `chore(main): release X.Y.Z` that bumps `apps/desktop/package.json` and `apps/desktop/package-lock.json` and updates `apps/desktop/CHANGELOG.md`. Several `fix:`/`feat:` PRs can collect in the same Release PR.
 3. **Merge the Release PR when you want to ship.** release-please then creates the `vX.Y.Z` tag and a GitHub Release with the changelog as its notes.
 4. **The tag triggers `build.yml`**, which builds the installers and attaches them to that release (see below). Installed Windows and Linux apps pick up the update on their next launch.
 
@@ -174,13 +181,13 @@ release-please acts through a GitHub App (`cdd-release-bot`, credentials in the 
 `.github/workflows/build.yml` runs on:
 
 - a `v*` tag push (created by release-please), which builds and publishes a release
-- pull requests that change `build.yml`, `frontend/package.json` or `frontend/package-lock.json`, which build only
+- pull requests that change `build.yml`, `apps/desktop/package.json` or `apps/desktop/package-lock.json`, which build only
 - a manual run from the Actions tab, which builds only
 
 Each run has three jobs:
 
 1. **build**: builds the app on Windows, macOS and Linux in parallel and uploads each as a workflow artifact. macOS builds are unsigned and cover both Apple Silicon (arm64) and Intel (x64).
-2. **sbom**: generates an SPDX SBOM from `frontend/package-lock.json` (see [Security Notes](#security-notes)).
+2. **sbom**: generates an SPDX SBOM from `apps/desktop/package-lock.json` (see [Security Notes](#security-notes)).
 3. **release**: runs only for tags, after both other jobs succeed. It downloads all artifacts and uploads every file to the GitHub Release that release-please created for the tag, keeping its changelog notes.
 
 Release assets are named `champion-data-dashboard-<version>-<os>-<arch>.<ext>`:
@@ -221,14 +228,14 @@ electron-builder names the files from the version in `package.json`, which is wh
 
 ### electron-builder icon errors
 
-- The icon is `frontend/build/icon.png` and must be a PNG of at least 512x512; electron-builder converts it for each platform
+- The icon is `apps/desktop/build/icon.png` and must be a PNG of at least 512x512; electron-builder converts it for each platform
 
 ## Security Notes
 
 - Electron runs with `nodeIntegration: false` and `contextIsolation: true`
 - Renderer only gets whitelisted APIs via `preload.cjs`
-- No secrets are stored in frontend source
-- Each release includes an SPDX SBOM (`champion-data-dashboard.spdx.json`) generated by Syft from `frontend/package-lock.json`. It lists npm production dependencies only, so Electron, a devDependency that ships inside every installer, is not in it: its version is in `frontend/package.json`. Some listed packages, such as Vite (pulled in by vue-router), are build tools rather than code that runs in the app.
+- No secrets are stored in the desktop app source
+- Each release includes an SPDX SBOM (`champion-data-dashboard.spdx.json`) generated by Syft from `apps/desktop/package-lock.json`. It lists npm production dependencies only, so Electron, a devDependency that ships inside every installer, is not in it: its version is in `apps/desktop/package.json`. Some listed packages, such as Vite (pulled in by vue-router), are build tools rather than code that runs in the app.
 
 ## Disclaimer
 

@@ -7,8 +7,8 @@ on:
   pull_request:
     paths:
       - ".github/workflows/build.yml"
-      - "frontend/package.json"
-      - "frontend/package-lock.json"
+      - "apps/desktop/package.json"
+      - "apps/desktop/package-lock.json"
   workflow_dispatch:
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     defaults:
       run:
-        working-directory: frontend
+        working-directory: apps/desktop
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -32,7 +32,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          cache-dependency-path: apps/desktop/package-lock.json
 
       - run: npm ci
 
@@ -46,12 +46,12 @@ jobs:
         with:
           name: build-${{ matrix.os }}
           path: |
-            frontend/release/*.exe
-            frontend/release/*.dmg
-            frontend/release/*.zip
-            frontend/release/*.AppImage
-            frontend/release/*.blockmap
-            frontend/release/latest*.yml
+            apps/desktop/release/*.exe
+            apps/desktop/release/*.dmg
+            apps/desktop/release/*.zip
+            apps/desktop/release/*.AppImage
+            apps/desktop/release/*.blockmap
+            apps/desktop/release/latest*.yml
 
   sbom:
     runs-on: ubuntu-latest
@@ -63,7 +63,7 @@ jobs:
       - name: SBOM
         uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
-          path: frontend
+          path: apps/desktop
           format: spdx-json
           output-file: champion-data-dashboard.spdx.json
           upload-artifact: false
